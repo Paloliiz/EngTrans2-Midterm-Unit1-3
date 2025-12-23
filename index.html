@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midterm Review: การแปลภาษาอังกฤษ 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0d47a1;
+            --secondary-blue: #1976d2;
+            --exam-gold: #ffd600;
+            --success-green: #2e7d32;
+            --danger-red: #c62828;
+            --light-bg: #f1f3f8;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Sarabun', sans-serif; background: var(--light-bg); color: #333; margin: 0; padding: 0; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        /* Header Styles */
+        header { 
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white; padding: 60px 20px; border-radius: 0 0 40px 40px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 30px;
+        }
+        .school-tag { font-family: 'Prompt', sans-serif; font-size: 1.1rem; letter-spacing: 2px; opacity: 0.9; margin-bottom: 10px; }
+        h1 { font-family: 'Prompt', sans-serif; font-size: 2.8rem; margin: 10px 0; }
+        .author-tag { font-size: 1.2rem; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.3); display: inline-block; padding-top: 10px; }
+
+        /* Navigation */
+        .tab-nav { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; justify-content: center; position: sticky; top: 10px; z-index: 100; }
+        .tab-item {
+            padding: 14px 28px; border: none; background: var(--white); border-radius: 30px;
+            cursor: pointer; font-family: 'Prompt', sans-serif; font-weight: 600;
+            transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.1); color: var(--primary-blue);
+        }
+        .tab-item.active { background: var(--exam-gold); color: var(--primary-blue); transform: scale(1.05); }
+
+        /* Content Sections */
+        .content-section { background: var(--white); padding: 45px; border-radius: 25px; display: none; box-shadow: 0 10px 40px rgba(0,0,0,0.05); animation: slideUp 0.5s ease; }
+        .content-section.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--primary-blue); border-bottom: 4px solid var(--exam-gold); display: inline-block; padding-bottom: 8px; margin-bottom: 30px; font-family: 'Prompt', sans-serif; }
+        h3 { color: var(--secondary-blue); margin-top: 35px; border-left: 5px solid var(--exam-gold); padding-left: 15px; }
+
+        /* Content Elements */
+        .exam-focus { background: #fffde7; border: 2px dashed #fbc02d; padding: 25px; border-radius: 15px; margin: 25px 0; }
+        .exam-focus h4 { color: #f57f17; margin-top: 0; display: flex; align-items: center; gap: 10px; font-size: 1.2rem; }
+        
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 1rem; }
+        .comparison-table th, .comparison-table td { border: 1px solid #e0e0e0; padding: 18px; text-align: left; }
+        .comparison-table th { background: #f8f9fa; color: var(--primary-blue); font-weight: bold; }
+
+        .example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+        .ex-card { background: #f1f8e9; padding: 20px; border-radius: 12px; border-left: 5px solid var(--success-green); }
+        .pro-tip { background: #e3f2fd; padding: 20px; border-radius: 12px; border-left: 5px solid var(--secondary-blue); margin-top: 20px; }
+
+        /* Interactive Quiz Styles */
+        .quiz-container { background: #fafafa; padding: 30px; border-radius: 20px; border: 1px solid #eee; }
+        .option-btn { 
+            display: block; width: 100%; padding: 18px; margin: 12px 0;
+            background: var(--white); border: 2px solid #eee; border-radius: 12px;
+            text-align: left; cursor: pointer; transition: 0.2s; font-size: 1.05rem;
+            font-family: 'Sarabun', sans-serif;
+        }
+        .option-btn:hover { border-color: var(--secondary-blue); background: #f0f4ff; }
+        .option-btn.correct { background: #e8f5e9; border-color: var(--success-green); color: var(--success-green); font-weight: bold; }
+        .option-btn.wrong { background: #ffebee; border-color: var(--danger-red); color: var(--danger-red); }
+        .feedback-area { margin-top: 20px; padding: 20px; border-radius: 12px; display: none; line-height: 1.6; }
+
+        /* Written Section Styles */
+        .written-box { background: #fffbe6; padding: 30px; border-radius: 20px; margin-bottom: 25px; border: 1px solid #ffe58f; }
+        .answer-reveal { display: none; margin-top: 20px; padding: 20px; background: var(--white); border-radius: 12px; border-left: 6px solid var(--secondary-blue); font-weight: bold; color: var(--primary-blue); }
+        .show-btn { background: var(--secondary-blue); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; margin-top: 15px; font-weight: bold; }
+        .show-btn:hover { background: var(--primary-blue); }
+
+        footer { text-align: center; margin: 60px 0; color: #777; font-size: 1rem; border-top: 1px solid #ddd; padding-top: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="school-tag">KHAOCHAKAN WITTHAYAKHOM SCHOOL</div>
+        <h1><i class="fas fa-file-signature"></i> Translation 2 Midterm Prep</h1>
+        <div class="author-tag">By... Miss Saruta  Jantaket</div>
+    </header>
+
+    <nav class="tab-nav">
+        <button class="tab-item active" onclick="changeTab('u1')">Unit 1: คำเชื่อม</button>
+        <button class="tab-item" onclick="changeTab('u2')">Unit 2: ส่วนขยาย</button>
+        <button class="tab-item" onclick="changeTab('u3')">Unit 3: Passive Voice</button>
+        <button class="tab-item" onclick="changeTab('quiz')">จำลองปรนัย</button>
+        <button class="tab-item" onclick="changeTab('writing')">จำลองข้อเขียน</button>
+    </nav>
+
+    <div id="u1" class="content-section active">
+        <h2>Unit 1: ศิลปะการเชื่อมประโยค</h2>
+        <p>หัวใจของการแปลคำเชื่อมคือการเลือกคำให้ตรงกับ <strong>บริบท (Context)</strong> และ <strong>ระดับภาษา (Level of Formality)</strong></p>
+        
+        <div class="exam-focus">
+            <h4><i class="fas fa-lightbulb"></i> จุดที่ต้องระวัง: การแปล AND</h4>
+            <p>อย่าแปล "และ" ทุกครั้ง! พิจารณาจังหวะของประโยคด้วย:</p>
+            <div class="example-grid">
+                <div class="ex-card"><strong>แบบลำดับเหตุการณ์:</strong> "He finished work and went home." <br>➔ เขาทำงานเสร็จ <strong>แล้วก็</strong> กลับบ้าน</div>
+                <div class="ex-card"><strong>แบบภาษาพูด:</strong> "I like tea and coffee." <br>➔ ฉันชอบชา <strong>กับ</strong> กาแฟ</div>
+            </div>
+        </div>
+
+        <h3>ตารางเลือกใช้คำเชื่อมตามสถานการณ์</h3>
+        <table class="comparison-table">
+            <tr><th>คำเชื่อมหลัก</th><th>ระดับทางการ (Formal)</th><th>ระดับทั่วไป/พูด (Informal)</th></tr>
+            <tr><td><strong>BUT</strong></td><td>ทว่า / อย่างไรก็ตาม</td><td>แต่ / แต่ก็</td></tr>
+            <tr><td><strong>SO</strong></td><td>ดังนั้น...จึง...</td><td>ก็เลย / เลย</td></tr>
+            <tr><td><strong>OR</strong></td><td>หรือว่า</td><td>หรือไม่ก็ / ไม่...ก็...</td></tr>
+        </table>
+
+        <div class="pro-tip">
+            <strong>✨ Pro Tip (การละคำเชื่อม):</strong> ภาษาไทยนิยมตัดคำเชื่อมออกถ้าใจความชัดเจน เช่น <em>"He stood up and left."</em> แปลว่า <strong>"เขายืนขึ้น จากไป"</strong> จะฟังสละสลวยกว่ามีคำเชื่อมเยิ่นเย้อ
+        </div>
+    </div>
+
+    <div id="u2" class="content-section">
+        <h2>Unit 2: ถอดรหัส ที่/ซึ่ง/อัน</h2>
+        <p>การแปล Relative Clause (who, which, that) ต้องเลี่ยงสำนวน "ผู้ซึ่ง/อันซึ่ง" ที่ทำให้ภาษาแข็งทื่อ</p>
+
+        <div class="exam-focus">
+            <h4><i class="fas fa-star"></i> เทคนิค "ลักษณนาม" (มักออกสอบ!)</h4>
+            <p>แทนที่จะใช้ "ที่" เฉยๆ ให้ใส่ลักษณนามเข้าไปจะดูเป็นมืออาชีพขึ้น:</p>
+            <ul>
+                <li>The car which... ➔ รถ<strong>คันที่</strong>...</li>
+                <li>The house that... ➔ บ้าน<strong>หลังที่</strong>...</li>
+                <li>The student who... ➔ นักเรียน<strong>คนที่</strong>...</li>
+            </ul>
+        </div>
+
+        <h3>วิธีรวบ vs วิธีแยก</h3>
+        <div class="example-grid">
+            <div class="ex-card">
+                <strong>วิธีรวบ (Condensing):</strong> ใช้ "ที่" เมื่อประโยคสั้น<br>
+                <em>"The girl who sings"</em> = เด็กผู้หญิงที่ร้องเพลง
+            </div>
+            <div class="ex-card">
+                <strong>วิธีแยก (Separating):</strong> ใช้ "ซึ่ง" เมื่อประโยคยาวมาก<br>
+                <em>"...which made him sad."</em> = ซึ่งนั่นทำให้เขาเศร้า
+            </div>
+        </div>
+
+        <div class="pro-tip">
+            <strong>🔍 ขั้นตอนแปล:</strong> แปลส่วนขยาย (หลัง who/which/that) ก่อน -> แล้วค่อยย้อนมารวบกับคำนามข้างหน้า
+        </div>
+    </div>
+
+    <div id="u3" class="content-section">
+        <h2>Unit 3: การแปล Passive Voice</h2>
+        <p>การแปลโครงสร้าง <strong>Be + V.3</strong> ในภาษาไทยต้องคำนึงถึง "ความรู้สึก" ของเหตุการณ์</p>
+
+        <div class="exam-focus">
+            <h4><i class="fas fa-tasks"></i> หัวใจสำคัญ: การเลือกใช้ Tone</h4>
+            <table class="comparison-table">
+                <tr style="background: #ffebee;"><td><strong>เรื่องโชคร้าย / เชิงลบ</strong></td><td>ใช้ <strong>"ถูก / โดน"</strong></td><td>เช่น: ถูกปล้น, ถูกรถชน</td></tr>
+                <tr style="background: #e8f5e9;"><td><strong>เรื่องดี / เป็นทางการ</strong></td><td>ใช้ <strong>"ได้รับ / ได้รับการ"</strong></td><td>เช่น: ได้รับเชิญ, ได้รับเลือก</td></tr>
+            </table>
+        </div>
+
+        <h3>การเป็น Junior Editor (งานข่าว)</h3>
+        <p>ในการพาดหัวข่าว เรามักจะละ "By..." (โดย...) หากผู้กระทำรู้อยู่แล้วจากบริบท</p>
+        <div class="ex-card">
+            <strong>English:</strong> The bank was robbed by the gang.<br>
+            <strong>Thai:</strong> ธนาคารถูกปล้น (ตัด 'โดยกลุ่มโจร' ออกเพื่อความกระชับ)
+        </div>
+    </div>
+
+    <div id="quiz" class="content-section">
+        <h2><i class="fas fa-pencil-alt"></i> จำลองข้อสอบปรนัย (Mock Exam)</h2>
+        <p style="margin-bottom: 25px;">เลือกคำแปลภาษาไทยที่เหมาะสมที่สุดตามหลักการแปลที่เรียนมา</p>
+        
+        <div class="quiz-container">
+            <div id="question-box">
+                <p id="q-text" style="font-weight: bold; font-size: 1.2rem; margin-bottom: 20px; color: var(--primary-blue);"></p>
+                <div id="options-area"></div>
+                <div id="feedback-msg" class="feedback-area"></div>
+                <button id="next-btn" class="show-btn" style="display:none; margin-top: 20px;" onclick="nextQuestion()">ข้อถัดไป <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="writing" class="content-section">
+        <h2><i class="fas fa-keyboard"></i> แบบทดสอบข้อเขียน (Writing Practice)</h2>
+        <p>ให้นักเรียนฝึกแปลประโยคต่อไปนี้ให้สละสลวย แล้วกดดูแนวคำตอบเพื่อเช็กความถูกต้อง</p>
+
+        <div class="written-box">
+            <p><strong>Q1:</strong> "He finished his homework and went to bed."</p>
+            <button class="show-btn" onclick="toggleAns(1)">แสดงแนวคำตอบ</button>
+            <div id="ans1" class="answer-reveal">แนวคำตอบ: เขาทำการบ้านเสร็จ แล้วก็เข้านอน (เน้นลำดับเหตุการณ์)</div>
+        </div>
+
+        <div class="written-box">
+            <p><strong>Q2:</strong> "The car which he bought last week was very expensive."</p>
+            <button class="show-btn" onclick="toggleAns(2)">แสดงแนวคำตอบ</button>
+            <div id="ans2" class="answer-reveal">แนวคำตอบ: รถคันที่เขาซื้อเมื่ออาทิตย์ก่อนราคาแพงมาก (ใช้ลักษณนาม 'คันที่')</div>
+        </div>
+
+        <div class="written-box">
+            <p><strong>Q3:</strong> "She was promoted to manager because of her hard work."</p>
+            <button class="show-btn" onclick="toggleAns(3)">แสดงแนวคำตอบ</button>
+            <div id="ans3" class="answer-reveal">แนวคำตอบ: เธอได้รับการเลื่อนตำแหน่งเป็นผู้จัดการเพราะความขยันของเธอ (ใช้ 'ได้รับการ' เนื่องจากเป็นเรื่องบวก)</div>
+        </div>
+
+        <div class="written-box">
+            <p><strong>Q4:</strong> "The thief was arrested." (สำหรับพาดหัวข่าว)</p>
+            <button class="show-btn" onclick="toggleAns(4)">แสดงแนวคำตอบ</button>
+            <div id="ans4" class="answer-reveal">แนวคำตอบ: โจรถูกจับกุม (ละผู้กระทำเพื่อความกระชับ)</div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 KHAOCHAKAN WITTHAYAKHOM SCHOOL | ENGLISH DEPARTMENT
+    </footer>
+</div>
+
+<script>
+    function changeTab(tabId) {
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+        if(tabId === 'quiz') startQuiz();
+    }
+
+    function toggleAns(id) {
+        var ans = document.getElementById('ans' + id);
+        ans.style.display = (ans.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // Quiz Data & Logic
+    const quizQuestions = [
+        {
+            q: "1. 'The economy is improving, but many are still poor.' (ในบทความข่าวทางการ)",
+            options: ["ก. เศรษฐกิจดีขึ้นแต่หลายคนยังจน", "ข. เศรษฐกิจกำลังดีขึ้น ทว่าหลายคนยังคงยากจน", "ค. เศรษฐกิจดีขึ้นและหลายคนยังจน"],
+            correct: 1,
+            explain: "ทว่า ให้ระดับภาษาที่สูงและเหมาะสมกับบทความทางการ/เศรษฐกิจ"
+        },
+        {
+            q: "2. 'The book that you gave me is great.'",
+            options: ["ก. หนังสืออันที่เธอให้ฉันดีมาก", "ข. หนังสือที่ซึ่งเธอให้ฉันดีมาก", "ค. หนังสือเล่มที่เธอให้ฉันดีมาก"],
+            correct: 2,
+            explain: "การใช้ลักษณนาม 'เล่มที่' ช่วยให้ภาษาไทยฟังสละสลวยขึ้น"
+        },
+        {
+            q: "3. 'She was selected as the leader.' (สถานการณ์ที่เป็นมงคล)",
+            options: ["ก. เธอถูกเลือกให้เป็นผู้นำ", "ข. เธอได้รับการเลือกให้เป็นผู้นำ", "ค. เธอโดนเลือกให้เป็นผู้นำ"],
+            correct: 1,
+            explain: "เรื่องที่ดีหรือเป็นเกียรติ ควรใช้ 'ได้รับ/ได้รับการ'"
+        },
+        {
+            q: "4. 'I wanted to go, but I was sick.' (เล่าเรื่องให้เพื่อนฟัง)",
+            options: ["ก. อยากไปนะ แต่ป่วย", "ข. ฉันต้องการจะไป ทว่าฉันป่วย", "ค. ฉันต้องการไปแต่ฉันก็ป่วย"],
+            correct: 0,
+            explain: "ภาษาพูดสามารถละประธานและใช้ 'แต่' แบบสั้นๆ ได้เป็นธรรมชาติกว่า"
+        },
+        {
+            q: "5. 'The window was broken by the ball.'",
+            options: ["ก. หน้าต่างได้รับแตกโดยลูกบอล", "ข. หน้าต่างถูกลูกบอลทำแตก", "ค. หน้าต่างโดนแตกกับลูกบอล"],
+            correct: 1,
+            explain: "ใช้ 'ถูก' กับความเสียหาย และแปลโครงสร้างให้ลื่นไหลว่า 'ถูก...ทำแตก'"
+        }
+    ];
+
+    let currentQ = 0;
+
+    function startQuiz() {
+        currentQ = 0;
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const item = quizQuestions[currentQ];
+        document.getElementById('q-text').innerText = item.q;
+        const container = document.getElementById('options-area');
+        container.innerHTML = "";
+        
+        item.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = "option-btn";
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(idx);
+            container.appendChild(btn);
+        });
+
+        document.getElementById('feedback-msg').style.display = "none";
+        document.getElementById('next-btn').style.display = "none";
+    }
+
+    function checkAnswer(idx) {
+        const item = quizQuestions[currentQ];
+        const buttons = document.querySelectorAll('.option-btn');
+        const fb = document.getElementById('feedback-msg');
+        
+        buttons.forEach(b => b.disabled = true);
+        
+        if(idx === item.correct) {
+            buttons[idx].classList.add('correct');
+            fb.innerHTML = "✅ <strong>ถูกต้อง!</strong> " + item.explain;
+            fb.style.background = "#e8f5e9";
+            fb.style.color = "#2e7d32";
+        } else {
+            buttons[idx].classList.add('wrong');
+            buttons[item.correct].classList.add('correct');
+            fb.innerHTML = "❌ <strong>ยังไม่ถูกนะ...</strong> " + item.explain;
+            fb.style.background = "#ffebee";
+            fb.style.color = "#c62828";
+        }
+        
+        fb.style.display = "block";
+        document.getElementById('next-btn').style.display = "block";
+    }
+
+    function nextQuestion() {
+        currentQ++;
+        if(currentQ < quizQuestions.length) {
+            loadQuestion();
+        } else {
+            document.getElementById('question-box').innerHTML = "<div style='text-align:center;'><h3>ยินดีด้วย! ทบทวนครบแล้ว</h3><p>พร้อมสำหรับการสอบกลางภาคแล้วครับ!</p><button class='show-btn' onclick='location.reload()'>เริ่มใหม่อีกครั้ง</button></div>";
+        }
+    }
+</script>
+
+</body>
+</html>
